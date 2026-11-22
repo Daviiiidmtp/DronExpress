@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,6 +20,16 @@ public class CambioControl : MonoBehaviour
 
     [Tooltip("Si está marcado, la partida empieza controlando el dron.")]
     [SerializeField] private bool empezarEnDron = false;
+
+    [Header("Aviso en pantalla (opcional)")]
+    [Tooltip("Texto de la UI que indica la tecla. Se actualiza solo según a quién controlas.")]
+    [SerializeField] private TMP_Text textoAviso;
+
+    [Tooltip("Texto mientras controlas al personaje. {0} se cambia por la tecla.")]
+    [SerializeField] private string textoIrAlDron = "[{0}]  Controlar dron";
+
+    [Tooltip("Texto mientras controlas el dron. {0} se cambia por la tecla.")]
+    [SerializeField] private string textoIrAlPersonaje = "[{0}]  Volver al personaje";
 
     [Header("Cámara siguiendo al personaje")]
     [SerializeField] private float distanciaPersonaje = 4f;
@@ -57,6 +68,12 @@ public class CambioControl : MonoBehaviour
             dron.PuedeControlarse = controlarDron;
         if (personaje != null)
             personaje.PuedeControlarse = !controlarDron;
+
+        if (textoAviso != null)
+        {
+            string nombreTecla = teclaCambio.ToString().ToUpper();
+            textoAviso.text = string.Format(controlarDron ? textoIrAlPersonaje : textoIrAlDron, nombreTecla);
+        }
 
         if (camara == null)
             return;
