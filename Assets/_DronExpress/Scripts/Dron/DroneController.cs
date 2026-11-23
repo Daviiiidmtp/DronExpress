@@ -58,6 +58,9 @@ public class DroneController : MonoBehaviour
     /// <summary>Multiplicador de velocidad de las mejoras. El taller lo cambia con SetMultiplicadorVelocidad.</summary>
     public float MultiplicadorVelocidad => multiplicadorVelocidad;
 
+    /// <summary>Hijo con el modelo que se inclina al volar (puede ser null).</summary>
+    public Transform Modelo => modelo;
+
     /// <summary>Velocidad horizontal máxima actual (base × multiplicador).</summary>
     public float VelocidadMaxima => velocidadBase * multiplicadorVelocidad;
 
