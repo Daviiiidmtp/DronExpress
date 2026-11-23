@@ -4391,18 +4391,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64c083f2ae0e9294b8b36f1d5c782406, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  coger: {fileID: 0}
-  soltar: {fileID: 0}
-  entrega: {fileID: 0}
-  choque: {fileID: 0}
-  mejora: {fileID: 0}
-  victoria: {fileID: 0}
-  derrota: {fileID: 0}
-  boton: {fileID: 0}
+  coger: {fileID: 8300000, guid: 9248a51f588e4b1479be299c453fe059, type: 3}
+  soltar: {fileID: 8300000, guid: d583e3d4a68ca5745853e11d4d66b1fb, type: 3}
+  entrega: {fileID: 8300000, guid: e7e02dcd0a3fbf941978ad78d29ccfca, type: 3}
+  choque: {fileID: 8300000, guid: 9b4fefa24aeeb284088d17b09595abdb, type: 3}
+  mejora: {fileID: 8300000, guid: 86e19b94f445cae4e852d26ae8018ec4, type: 3}
+  victoria: {fileID: 8300000, guid: eefe2282e108268428a342dd8f70be8f, type: 3}
+  derrota: {fileID: 8300000, guid: f52c3f1d9ddba3b458483ea27d065a52, type: 3}
+  boton: {fileID: 8300000, guid: 85ee081ccfe557942a510cb4c70c97e0, type: 3}
   volumenEfectos: 0.8
-  musica: {fileID: 0}
+  musica: {fileID: 8300000, guid: 0331d87d168b5144ca52c5b42ccd26f4, type: 3}
   volumenMusica: 0.3
-  motor: {fileID: 0}
+  motor: {fileID: 8300000, guid: 9b277341d67290842adff93108381407, type: 3}
   tonoParado: 0.8
   tonoMaximo: 1.4
   volumenMotorParado: 0.15
