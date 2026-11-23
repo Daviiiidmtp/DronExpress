@@ -426,6 +426,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1381202343}
+        m_TargetAssemblyTypeName: GestorAudio, Assembly-CSharp
+        m_MethodName: SonarBoton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &355864824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -793,6 +805,18 @@ MonoBehaviour:
       - m_Target: {fileID: 804526273}
         m_TargetAssemblyTypeName: MenuPrincipal, Assembly-CSharp
         m_MethodName: AbrirControles
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1381202343}
+        m_TargetAssemblyTypeName: GestorAudio, Assembly-CSharp
+        m_MethodName: SonarBoton
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1319,9 +1343,9 @@ MonoBehaviour:
   mejora: {fileID: 0}
   victoria: {fileID: 0}
   derrota: {fileID: 0}
-  boton: {fileID: 0}
+  boton: {fileID: 8300000, guid: 85ee081ccfe557942a510cb4c70c97e0, type: 3}
   volumenEfectos: 0.8
-  musica: {fileID: 0}
+  musica: {fileID: 8300000, guid: 0331d87d168b5144ca52c5b42ccd26f4, type: 3}
   volumenMusica: 0.3
   motor: {fileID: 0}
   tonoParado: 0.8
@@ -1430,6 +1454,18 @@ MonoBehaviour:
       - m_Target: {fileID: 804526273}
         m_TargetAssemblyTypeName: MenuPrincipal, Assembly-CSharp
         m_MethodName: Salir
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1381202343}
+        m_TargetAssemblyTypeName: GestorAudio, Assembly-CSharp
+        m_MethodName: SonarBoton
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1563,6 +1599,18 @@ MonoBehaviour:
       - m_Target: {fileID: 804526273}
         m_TargetAssemblyTypeName: MenuPrincipal, Assembly-CSharp
         m_MethodName: CerrarControles
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1381202343}
+        m_TargetAssemblyTypeName: GestorAudio, Assembly-CSharp
+        m_MethodName: SonarBoton
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

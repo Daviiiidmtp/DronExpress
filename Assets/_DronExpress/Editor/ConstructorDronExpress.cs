@@ -400,6 +400,64 @@ public static class ConstructorDronExpress
             "Prueba preparada en Test_UI.\n\nDale a Play y usa:\n• E para coger la caja del almacén\n• F2 entrega instantánea\n• F3 vaciar batería (derrota)\n• F4 +100 monedas\n• F5 salir del taller\n\nEl objeto 'PRUEBA (no va a Main)' es solo para esta escena.", "Vale");
     }
 
+    // =====================================================================
+    // 4. SONIDOS
+    // =====================================================================
+    private static readonly string[,] Clips =
+    {
+        { "coger", "coger" }, { "soltar", "soltar" }, { "entrega", "entrega" }, { "choque", "choque" },
+        { "mejora", "mejora" }, { "victoria", "victoria" }, { "derrota", "derrota" }, { "boton", "boton" },
+        { "musica", "musica_fondo_loop" }, { "motor", "motor_dron_loop" },
+    };
+
+    [MenuItem("DronExpress/4. Asignar sonidos", false, 4)]
+    public static void AsignarSonidos()
+    {
+        // Prefab Interfaz: todos los sonidos.
+        GameObject raiz = PrefabUtility.LoadPrefabContents(PrefabInterfaz);
+        GestorAudio audio = raiz.GetComponentInChildren<GestorAudio>(true);
+        int puestos = audio != null ? PonerClips(audio, false) : 0;
+        PrefabUtility.SaveAsPrefabAsset(raiz, PrefabInterfaz);
+        PrefabUtility.UnloadPrefabContents(raiz);
+
+        // Escena Menu: solo música y botón.
+        if (AbrirEscena(EscenaMenu))
+        {
+            GestorAudio audioMenu = Object.FindFirstObjectByType<GestorAudio>();
+            if (audioMenu != null)
+            {
+                PonerClips(audioMenu, true);
+                Canvas canvas = Object.FindFirstObjectByType<Canvas>();
+                if (canvas != null)
+                    foreach (Button b in canvas.GetComponentsInChildren<Button>(true))
+                        Conectar(b, audioMenu.SonarBoton);
+                GuardarEscenaActual();
+            }
+        }
+
+        EditorUtility.DisplayDialog("DronExpress", $"Sonidos asignados: {puestos} de {Clips.GetLength(0)} en la Interfaz, y música + clic en el Menu.", "Vale");
+    }
+
+    private static int PonerClips(GestorAudio audio, bool soloMenu)
+    {
+        SerializedObject so = new SerializedObject(audio);
+        int puestos = 0;
+        for (int i = 0; i < Clips.GetLength(0); i++)
+        {
+            string campo = Clips[i, 0];
+            if (soloMenu && campo != "musica" && campo != "boton") continue;
+            AudioClip clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{Raiz}/Sonidos/{Clips[i, 1]}.wav");
+            SerializedProperty p = so.FindProperty(campo);
+            if (clip != null && p != null)
+            {
+                p.objectReferenceValue = clip;
+                puestos++;
+            }
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return puestos;
+    }
+
     private static void CrearEntregaPrueba(Transform padre, string nombre, Vector3 posicion)
     {
         GameObject entrega = new GameObject(nombre);
