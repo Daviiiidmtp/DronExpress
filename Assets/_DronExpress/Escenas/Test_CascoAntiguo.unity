@@ -1104,10 +1104,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BarrerasMapa
       objectReference: {fileID: 0}
-    - target: {fileID: 5830185454451957551, guid: b71bb8252ddbcd0489fc314c5ef624a6, type: 3}
-      propertyPath: m_Name
-      value: Barrera (3)
-      objectReference: {fileID: 0}
     - target: {fileID: 6268557556595942067, guid: b71bb8252ddbcd0489fc314c5ef624a6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 114.65627
