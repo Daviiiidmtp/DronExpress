@@ -322,6 +322,7 @@ GameObject:
   - component: {fileID: 1623102822}
   - component: {fileID: 1623102825}
   - component: {fileID: 1623102826}
+  - component: {fileID: 1623102827}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -483,6 +484,23 @@ MonoBehaviour:
     m_Bits: 4294967295
   radioColision: 0.3
   distanciaMinima: 1.5
+--- !u!114 &1623102827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623102821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8a99d99d9713414fa0292e18bc554e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dron: {fileID: 1933008113}
+  raizLimites: {fileID: 2451277073772758354}
+  distanciaAviso: 35
+  rapidez: 3
+  frecuenciaRuido: 0.06
 --- !u!1 &1673942124
 GameObject:
   m_ObjectHideFlags: 0
@@ -738,6 +756,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a027fa036099062408bd401a51e29ee5, type: 3}
+--- !u!4 &2451277073772758354 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4231407454451869839, guid: a027fa036099062408bd401a51e29ee5, type: 3}
+  m_PrefabInstance: {fileID: 2451277073772758353}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
