@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7727460698041931763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 623902710354952015}
+  - component: {fileID: 2415413775951345284}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &623902710354952015
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7727460698041931763}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.43123, y: 1.6, z: -4.41}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2415413775951345284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7727460698041931763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95d80d15194881e419cb0cb2ca0fca3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dron: {fileID: 0}
+  bateria: {fileID: 0}
+  gancho: {fileID: 0}
+  camara: {fileID: 0}
+  almacen: {fileID: 0}
+  puntoSalida: {fileID: 0}
+  puntosEntrega:
+  - {fileID: 0}
+  - {fileID: 0}
+  rondas:
+  - nombre: Ronda 1
+    entregasObjetivo: 3
+    multiplicadorConsumo: 1
+    monedasPorEntrega: 20
+  - nombre: Ronda 2
+    entregasObjetivo: 4
+    multiplicadorConsumo: 1.25
+    monedasPorEntrega: 25
+  atajosDePrueba: 1

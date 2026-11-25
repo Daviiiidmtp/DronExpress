@@ -38,7 +38,7 @@ public class HUD : MonoBehaviour
         PintarBateria(gestor.Bateria);
 
         if (textoMonedas != null)
-            textoMonedas.text = $"Monedas: {DatosPartida.Monedas}";
+            textoMonedas.text = $"{DatosPartida.Monedas}";
 
         if (textoEntregas != null)
             textoEntregas.text = $"Entregas: {gestor.EntregasHechas}/{gestor.RondaActual.entregasObjetivo}";
