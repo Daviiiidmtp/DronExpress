@@ -86,6 +86,7 @@ MonoBehaviour:
   - {fileID: 7243935853787347325}
   radioComprobacion: 2
   intervaloRevision: 1
+  radioDron: 3
   tagPaquete: Paquete
 --- !u!1 &6623110055759077057
 GameObject:
@@ -136,7 +137,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6623110055759077057}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
