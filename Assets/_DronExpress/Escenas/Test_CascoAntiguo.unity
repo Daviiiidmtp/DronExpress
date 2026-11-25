@@ -354,6 +354,7 @@ GameObject:
   - component: {fileID: 1623102822}
   - component: {fileID: 1623102825}
   - component: {fileID: 1623102826}
+  - component: {fileID: 1623102827}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -515,6 +516,23 @@ MonoBehaviour:
     m_Bits: 4294967295
   radioColision: 0.3
   distanciaMinima: 1.5
+--- !u!114 &1623102827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623102821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8a99d99d9713414fa0292e18bc554e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dron: {fileID: 64851352}
+  raizLimites: {fileID: 6340117296206276709}
+  distanciaAviso: 35
+  rapidez: 3
+  frecuenciaRuido: 0.06
 --- !u!1 &1673942124
 GameObject:
   m_ObjectHideFlags: 0
@@ -728,11 +746,52 @@ PrefabInstance:
       propertyPath: m_Name
       value: CascoAntiguo
       objectReference: {fileID: 0}
+    - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: _localToGlobeFixedMatrix.c0.x
+      value: -5.982240642528834
+      objectReference: {fileID: 0}
+    - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: _localToGlobeFixedMatrix.c0.y
+      value: -9.933838944789564
+      objectReference: {fileID: 0}
+    - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: _localToGlobeFixedMatrix.c0.z
+      value: 5.8801040928299555
+      objectReference: {fileID: 0}
+    - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: _localToGlobeFixedMatrix.c1.x
+      value: -0.8833499594974324
+      objectReference: {fileID: 0}
+    - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: _localToGlobeFixedMatrix.c1.y
+      value: 0.09863669341500068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: _localToGlobeFixedMatrix.c1.z
+      value: -0.7320569389393607
+      objectReference: {fileID: 0}
+    - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: _localToGlobeFixedMatrix.c2.x
+      value: -5.570036653098031
+      objectReference: {fileID: 0}
+    - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: _localToGlobeFixedMatrix.c2.y
+      value: 7.968287417704749
+      objectReference: {fileID: 0}
+    - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: _localToGlobeFixedMatrix.c2.z
+      value: 7.794826975095736
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+--- !u!4 &6340117296206276709 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 179916133962323729, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+  m_PrefabInstance: {fileID: 6340117296206276708}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7773126989840966761
 PrefabInstance:
   m_ObjectHideFlags: 0
