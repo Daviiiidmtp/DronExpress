@@ -35,6 +35,33 @@ public static class DatosPartida
     /// <summary>True cuando ya hay una partida empezada (para no perder la ronda al cambiar de escena).</summary>
     public static bool EnCurso { get; set; }
 
+    // ---------- Opciones elegidas en el menú (Reiniciar NO las borra) ----------
+
+    /// <summary>Modos de dificultad que se eligen en el menú.</summary>
+    public enum NivelDificultad { Facil = 0, Normal = 1, Dificil = 2 }
+
+    /// <summary>Dificultad elegida en el menú.</summary>
+    public static NivelDificultad Dificultad { get; set; } = NivelDificultad.Normal;
+
+    /// <summary>Empresa de reparto elegida: parte del nombre de sus prefabs ("AmazBox", "RayoExpres"...). Vacío = al azar.</summary>
+    public static string PaqueteElegido { get; set; } = "";
+
+    /// <summary>Multiplica el consumo de batería según la dificultad.</summary>
+    public static float MultConsumoDificultad =>
+        Dificultad == NivelDificultad.Facil ? 0.75f : Dificultad == NivelDificultad.Dificil ? 1.3f : 1f;
+
+    /// <summary>Entregas de más (o de menos) en cada ronda según la dificultad.</summary>
+    public static int EntregasExtraDificultad =>
+        Dificultad == NivelDificultad.Facil ? -1 : Dificultad == NivelDificultad.Dificil ? 1 : 0;
+
+    /// <summary>Velocidad de choque que hace perder. Fácil: nunca. Difícil: 5 m/s. Normal: la del GestorPartida.</summary>
+    public static float ChoqueMortal(float normal) =>
+        Dificultad == NivelDificultad.Facil ? float.PositiveInfinity
+        : Dificultad == NivelDificultad.Dificil ? Mathf.Min(5f, normal) : normal;
+
+    public static string NombreDificultad =>
+        Dificultad == NivelDificultad.Facil ? "Fácil" : Dificultad == NivelDificultad.Dificil ? "Difícil" : "Normal";
+
     public static int Nivel(Mejora m) => niveles[(int)m];
     public static bool EsMaximo(Mejora m) => niveles[(int)m] >= NivelMaximo;
 

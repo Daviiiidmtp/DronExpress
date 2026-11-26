@@ -719,45 +719,57 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4883031565606307514, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 13.001687
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883031565606307514, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1514957
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883031565606307514, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.000009082114
+      objectReference: {fileID: 0}
     - target: {fileID: 5939703882697830543, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: m_Name
       value: CascoAntiguo
       objectReference: {fileID: 0}
     - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: _localToGlobeFixedMatrix.c0.x
-      value: -5.982240642528834
+      value: -5.982238009640742
       objectReference: {fileID: 0}
     - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: _localToGlobeFixedMatrix.c0.y
-      value: -9.933838944789564
+      value: -9.933834572917915
       objectReference: {fileID: 0}
     - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: _localToGlobeFixedMatrix.c0.z
-      value: 5.8801040928299555
+      value: 5.880101505081565
       objectReference: {fileID: 0}
     - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: _localToGlobeFixedMatrix.c1.x
-      value: -0.8833499594974324
+      value: -0.8833494108055066
       objectReference: {fileID: 0}
     - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: _localToGlobeFixedMatrix.c1.y
-      value: 0.09863669341500068
+      value: 0.09863663213488817
       objectReference: {fileID: 0}
     - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: _localToGlobeFixedMatrix.c1.z
-      value: -0.7320569389393607
+      value: -0.7320564842168273
       objectReference: {fileID: 0}
     - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: _localToGlobeFixedMatrix.c2.x
-      value: -5.570036653098031
+      value: -5.570036653130154
       objectReference: {fileID: 0}
     - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: _localToGlobeFixedMatrix.c2.y
-      value: 7.968287417704749
+      value: 7.968287417708337
       objectReference: {fileID: 0}
     - target: {fileID: 6829112743912798119, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: _localToGlobeFixedMatrix.c2.z
-      value: 7.794826975095736
+      value: 7.794826975069114
       objectReference: {fileID: 0}
     - target: {fileID: 8595959509197925910, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: radioDron

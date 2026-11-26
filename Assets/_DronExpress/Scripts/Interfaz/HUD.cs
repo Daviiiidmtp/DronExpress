@@ -41,7 +41,7 @@ public class HUD : MonoBehaviour
             textoMonedas.text = $"{DatosPartida.Monedas}";
 
         if (textoEntregas != null)
-            textoEntregas.text = $"Entregas: {gestor.EntregasHechas}/{gestor.RondaActual.entregasObjetivo}";
+            textoEntregas.text = $"Entregas: {gestor.EntregasHechas}/{gestor.EntregasObjetivo}  ·  {DatosPartida.NombreDificultad}";
 
         if (textoRonda != null)
             textoRonda.text = $"{gestor.RondaActual.nombre}  ({gestor.NumeroRonda}/{gestor.TotalRondas})";

@@ -2,9 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Almacén de paquetes. En cada punto de aparición hay un paquete esperando.
-/// Un punto vacío se repone salvo que el dron esté dentro de 'Radio Dron' llevando algún paquete
-/// (así no aparece otro justo debajo del que acaba de coger).
+/// Almacén de paquetes. En cada punto de aparición siempre hay un paquete esperando:
+/// cuando el dron se lo lleva, aparece otro al momento.
 ///
 /// Va en un objeto vacío "Almacen". Sus hijos vacíos son los puntos de aparición.
 /// Los prefabs de paquete necesitan Rigidbody, Collider y el Tag "Paquete".
@@ -22,9 +21,6 @@ public class GeneradorPaquetes : MonoBehaviour
 
     [Tooltip("Cada cuántos segundos se revisa si hay que reponer.")]
     [SerializeField] private float intervaloRevision = 1f;
-
-    [Tooltip("Si el dron está a menos de esto (m) del punto y lleva un paquete, no se repone.")]
-    [SerializeField] private float radioDron = 3f;
 
     [SerializeField] private string tagPaquete = "Paquete";
 
@@ -56,25 +52,15 @@ public class GeneradorPaquetes : MonoBehaviour
         Reponer();
     }
 
-    /// <summary>
-    /// Crea un paquete en cada punto vacío, salvo que el dron esté cerca con un paquete enganchado.
-    /// </summary>
+    /// <summary>Crea un paquete en cada punto que esté vacío.</summary>
     public void Reponer()
     {
         if (prefabsPaquete == null || prefabsPaquete.Length == 0)
             return;
 
-        for (int i = 0; i < puntosAparicion.Length; i++)
-        {
-            Transform punto = puntosAparicion[i];
-            if (punto == null)
-                continue;
-
-            if (HayPaquete(punto.position) || HayDronConPaquete(punto.position))
-                continue;
-
-            Crear(punto);
-        }
+        foreach (Transform punto in puntosAparicion)
+            if (punto != null && !HayPaquete(punto.position))
+                Crear(punto);
     }
 
     /// <summary>Borra todos los paquetes creados (lo usa el GestorPartida al empezar ronda).</summary>
@@ -102,28 +88,9 @@ public class GeneradorPaquetes : MonoBehaviour
         return false;
     }
 
-    /// <summary>
-    /// ¿Hay un dron cerca del punto que lleve algún paquete enganchado?
-    /// El paquete que cuelga cuenta como parte del dron (pierde su Rigidbody al engancharlo).
-    /// </summary>
-    private bool HayDronConPaquete(Vector3 posicion)
-    {
-        Collider[] cercanos = Physics.OverlapSphere(posicion, radioDron, ~0, QueryTriggerInteraction.Ignore);
-        foreach (Collider c in cercanos)
-        {
-            Rigidbody rb = c.attachedRigidbody;
-            if (rb == null)
-                continue;
-            GanchoDron gancho = rb.GetComponent<GanchoDron>();
-            if (gancho != null && gancho.Paquetes.Count > 0)
-                return true;
-        }
-        return false;
-    }
-
     private void Crear(Transform punto)
     {
-        GameObject prefab = prefabsPaquete[Random.Range(0, prefabsPaquete.Length)];
+        GameObject prefab = ElegirPrefab();
         if (prefab == null)
             return;
 
@@ -131,6 +98,33 @@ public class GeneradorPaquetes : MonoBehaviour
         paquete.tag = tagPaquete;
         creados.RemoveAll(p => p == null);
         creados.Add(paquete);
+    }
+
+    // Cajas de otras empresas (Cigüeña Post, Rayo Exprés, DronExpress): están en Resources/Paquetes.
+    private static GameObject[] paquetesEmpresas;
+
+    /// <summary>
+    /// Caja de la empresa elegida en el menú (DatosPartida.PaqueteElegido: parte del nombre del prefab,
+    /// p. ej. "AmazBox" o "RayoExpres"). Si no se eligió ninguna, una al azar de todas las empresas.
+    /// </summary>
+    private GameObject ElegirPrefab()
+    {
+        if (paquetesEmpresas == null)
+            paquetesEmpresas = Resources.LoadAll<GameObject>("Paquetes");
+
+        List<GameObject> todos = new List<GameObject>();
+        foreach (GameObject p in prefabsPaquete)
+            if (p != null) todos.Add(p);
+        todos.AddRange(paquetesEmpresas);
+
+        string elegido = DatosPartida.PaqueteElegido;
+        List<GameObject> opciones = string.IsNullOrEmpty(elegido)
+            ? todos
+            : todos.FindAll(p => p.name.Contains(elegido));
+        if (opciones.Count == 0)
+            opciones = todos;
+
+        return opciones.Count == 0 ? null : opciones[Random.Range(0, opciones.Count)];
     }
 
     private void OnDrawGizmos()
@@ -146,22 +140,6 @@ public class GeneradorPaquetes : MonoBehaviour
         {
             foreach (Transform hijo in transform)
                 Gizmos.DrawWireSphere(hijo.position, radioComprobacion);
-        }
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        // Esferas azules (al seleccionar el almacén): zona de la que tiene que salir el dron.
-        Gizmos.color = new Color(0.2f, 0.6f, 1f, 0.6f);
-        if (puntosAparicion != null && puntosAparicion.Length > 0)
-        {
-            foreach (Transform p in puntosAparicion)
-                if (p != null) Gizmos.DrawWireSphere(p.position, radioDron);
-        }
-        else
-        {
-            foreach (Transform hijo in transform)
-                Gizmos.DrawWireSphere(hijo.position, radioDron);
         }
     }
 }

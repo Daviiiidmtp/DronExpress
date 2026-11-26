@@ -670,7 +670,7 @@ public static class ConstructorDronExpress
     // =====================================================================
     private const string NombreRaizJuego = "JUEGO";
 
-    /// <summary>Ronda → mapa. La escena de prueba es la de José Nogales; la de juego se genera.</summary>
+    /// <summary>Ronda → mapa. La escena de prueba es la de Jose Nogales; la de juego se genera.</summary>
     private static readonly (string nombre, string escenaPrueba, string escenaJuego, int entregas, float consumo, int monedas)[] MapasPorRonda =
     {
         ("Ronda 1 · Casco Antiguo", "Test_CascoAntiguo", "Main",        3, 1f,    20),
@@ -820,7 +820,7 @@ public static class ConstructorDronExpress
         Camera camara = camGO.GetComponent<Camera>();
         if (camara != null) camara.farClipPlane = Mathf.Max(lejania, 5000f);
 
-        // Estática en los bordes del mapa (script de José Nogales).
+        // Estática en los bordes del mapa (script de Jose Nogales).
         Transform barreras = null;
         foreach (GameObject g in juego.GetRootGameObjects())
         {

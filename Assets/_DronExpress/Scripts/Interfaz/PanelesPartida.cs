@@ -43,7 +43,7 @@ public class PanelesPartida : MonoBehaviour
         {
             string motivo = string.IsNullOrEmpty(gestor.MotivoDerrota) ? "Te has quedado sin batería" : gestor.MotivoDerrota;
             string texto = $"{motivo}\n{gestor.RondaActual.nombre}: " +
-                           $"{gestor.EntregasHechas}/{gestor.RondaActual.entregasObjetivo} entregas";
+                           $"{gestor.EntregasHechas}/{gestor.EntregasObjetivo} entregas";
             if (gestor.SegundosParaMenu >= 0f)
                 texto += $"\n\nVolviendo al menú en {Mathf.CeilToInt(gestor.SegundosParaMenu)}…";
             textoDerrota.text = texto;

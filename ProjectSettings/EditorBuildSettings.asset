@@ -11,6 +11,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_DronExpress/Escenas/Main.unity
     guid: a26b7dce6b203f0479c23f4e7450f055
+  - enabled: 1
+    path: Assets/_DronExpress/Escenas/Main_Campus.unity
+    guid: e25cb98049d96bc4fbbc6f72ab37b8f3
+  - enabled: 1
+    path: Assets/_DronExpress/Escenas/Main_Cruz.unity
+    guid: 821a8904b8d4e4641a8e4dc041ea7f69
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

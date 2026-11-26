@@ -13,6 +13,17 @@ public class MenuPrincipal : MonoBehaviour
     [Tooltip("Panel con la explicación de los controles (opcional).")]
     [SerializeField] private GameObject panelControles;
 
+    private MenuOpciones opciones;
+
+    private void Awake()
+    {
+        // Panel de dificultad y paquete + créditos con nuestros nombres (se crean por código).
+        opciones = GetComponent<MenuOpciones>();
+        if (opciones == null)
+            opciones = gameObject.AddComponent<MenuOpciones>();
+        opciones.Configurar(this);
+    }
+
     private void Start()
     {
         // En el menú el ratón tiene que verse.
@@ -23,8 +34,17 @@ public class MenuPrincipal : MonoBehaviour
             panelControles.SetActive(false);
     }
 
-    /// <summary>Botón "Jugar": partida nueva.</summary>
+    /// <summary>Botón "Jugar": abre el panel para elegir dificultad y paquete.</summary>
     public void Jugar()
+    {
+        if (opciones != null)
+            opciones.Mostrar();
+        else
+            EmpezarPartida();
+    }
+
+    /// <summary>Botón "¡A repartir!" del panel: partida nueva con lo elegido.</summary>
+    public void EmpezarPartida()
     {
         DatosPartida.Reiniciar();
         SceneManager.LoadScene(escenaJuego);

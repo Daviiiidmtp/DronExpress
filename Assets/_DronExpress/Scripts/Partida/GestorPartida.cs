@@ -108,6 +108,9 @@ public class GestorPartida : MonoBehaviour
     /// <summary>Por qué se ha perdido ("Te has quedado sin batería", "¡Te has estrellado!"...).</summary>
     public string MotivoDerrota { get; private set; } = "";
 
+    /// <summary>Entregas que pide esta ronda, ya ajustadas a la dificultad.</summary>
+    public int EntregasObjetivo { get; private set; } = 1;
+
     /// <summary>Segundos que faltan para volver al menú (-1 si no se va a volver solo).</summary>
     public float SegundosParaMenu { get; private set; } = -1f;
 
@@ -312,7 +315,7 @@ public class GestorPartida : MonoBehaviour
         if (choque.gameObject.CompareTag("Paquete"))
             return;
 
-        if (choque.relativeVelocity.magnitude >= velocidadChoqueMortal)
+        if (choque.relativeVelocity.magnitude >= DatosPartida.ChoqueMortal(velocidadChoqueMortal))
             Perder("¡Te has estrellado!", true);
     }
 
@@ -335,6 +338,8 @@ public class GestorPartida : MonoBehaviour
         EntregasHechas = 0;
         ConfigRonda ronda = RondaActual;
         inicioRonda = Time.time;
+        // La dificultad elegida en el menú suma o resta entregas (mínimo 1).
+        EntregasObjetivo = Mathf.Max(1, ronda.entregasObjetivo + DatosPartida.EntregasExtraDificultad);
         MotivoDerrota = "";
         SegundosParaMenu = -1f;
 
@@ -360,7 +365,7 @@ public class GestorPartida : MonoBehaviour
         // Batería: mejora de capacidad y consumo de la ronda.
         if (bateria != null)
         {
-            bateria.Configurar(DatosPartida.MultiplicadorBateria, ronda.multiplicadorConsumo);
+            bateria.Configurar(DatosPartida.MultiplicadorBateria, ronda.multiplicadorConsumo * DatosPartida.MultConsumoDificultad);
             bateria.Consumiendo = true;
         }
 
@@ -379,7 +384,7 @@ public class GestorPartida : MonoBehaviour
         ElegirSiguienteDestino();
 
         CambiarEstado(Estado.Jugando);
-        Debug.Log($"GestorPartida: empieza {ronda.nombre}. Objetivo: {ronda.entregasObjetivo} entregas.");
+        Debug.Log($"GestorPartida: empieza {ronda.nombre} ({DatosPartida.NombreDificultad}). Objetivo: {EntregasObjetivo} entregas.");
     }
 
     /// <summary>Lo llama PuntoEntrega cuando el dron le deja un paquete.</summary>
@@ -396,9 +401,9 @@ public class GestorPartida : MonoBehaviour
             punto.Activar(false);
 
         AlEntregar?.Invoke(premio);
-        Debug.Log($"GestorPartida: entrega {EntregasHechas}/{RondaActual.entregasObjetivo} (+{premio} monedas).");
+        Debug.Log($"GestorPartida: entrega {EntregasHechas}/{EntregasObjetivo} (+{premio} monedas).");
 
-        if (EntregasHechas >= RondaActual.entregasObjetivo)
+        if (EntregasHechas >= EntregasObjetivo)
             TerminarRonda();
         else
             ElegirSiguienteDestino();
