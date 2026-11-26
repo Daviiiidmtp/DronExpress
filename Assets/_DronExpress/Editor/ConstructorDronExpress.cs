@@ -103,19 +103,226 @@ public static class ConstructorDronExpress
         string faltan = (jugar == null ? "BotonJugar " : "") + (controles == null ? "BotonControles " : "") + (salir == null ? "BotonSalir" : "");
         Debug.Log("DronExpress: escena Menu completada." + (faltan.Length > 0 ? " No encontré: " + faltan : ""));
         EditorUtility.DisplayDialog("DronExpress",
-            "Escena Menu completada.\n\n• MenuPrincipal en el Canvas\n• Botones conectados\n• Panel de controles con texto y Volver\n• Build Profiles: Menu (0) y Main (1)" +
+            "Escena Menu completada.\n\n• MenuPrincipal en el Canvas\n• Botones conectados\n• Panel de controles con texto y Volver\n• Build Profiles: Menu, Main y las escenas de las rondas" +
             (faltan.Length > 0 ? "\n\nNo encontré: " + faltan : ""), "Vale");
     }
 
-    [MenuItem("DronExpress/Configurar Build Profiles (Menu + Main)", false, 20)]
+    [MenuItem("DronExpress/6. Dar estilo al Menu", false, 6)]
+    public static void EstiloMenu()
+    {
+        if (!AbrirEscena(EscenaMenu)) return;
+        GameObject canvasGO = BuscarEnEscena("Canvas");
+        if (canvasGO == null) return;
+        Transform canvas = canvasGO.transform;
+
+        // Escalado como el resto de la interfaz.
+        CanvasScaler escalador = canvasGO.GetComponent<CanvasScaler>();
+        if (escalador != null)
+        {
+            escalador.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            escalador.referenceResolution = new Vector2(1920, 1080);
+            escalador.matchWidthOrHeight = 0.5f;
+        }
+
+        // Fondo azul oscuro a pantalla completa.
+        Transform fondo = BuscarHijo(canvas, "Fondo");
+        if (fondo != null)
+        {
+            Estirar((RectTransform)fondo);
+            fondo.GetComponent<Image>().color = new Color(0.06f, 0.12f, 0.22f, 1f);
+            fondo.SetAsFirstSibling();
+        }
+
+        // Título y subtítulo.
+        Transform titulo = BuscarHijo(canvas, "Titulo");
+        if (titulo != null)
+        {
+            TextMeshProUGUI t = titulo.GetComponent<TextMeshProUGUI>();
+            t.text = "DRONEXPRESS";
+            t.fontSize = 130; t.fontStyle = FontStyles.Bold; t.alignment = TextAlignmentOptions.Center;
+            t.color = Color.white;
+            Colocar(t.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(1600, 170), new Vector2(0.5f, 1));
+        }
+        if (BuscarHijo(canvas, "Subtitulo") == null)
+        {
+            TextMeshProUGUI s = Texto(canvas, "Subtitulo", "Reparte paquetes con tu dron por Cáceres antes de que se agote la batería", 36, TextAlignmentOptions.Center);
+            s.color = new Color(0.75f, 0.85f, 1f);
+            Colocar(s.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -330), new Vector2(1600, 60), new Vector2(0.5f, 1));
+            s.transform.SetSiblingIndex(2);
+        }
+
+        // Botones: etiqueta, color y posición en columna.
+        string[] nombres = { "BotonJugar", "BotonControles", "BotonSalir" };
+        string[] textos = { "Jugar", "Controles", "Salir" };
+        Color[] colores = { Verde, Azul, Gris };
+        for (int i = 0; i < 3; i++)
+        {
+            Button b = BuscarBoton(canvas, nombres[i]);
+            if (b == null) continue;
+            Image img = b.GetComponent<Image>();
+            img.sprite = SpriteUI(); img.type = Image.Type.Sliced; img.color = colores[i];
+            Colocar((RectTransform)b.transform, new Vector2(0.5f, 0.5f), new Vector2(0, 20 - i * 140), new Vector2(480, 110));
+            TextMeshProUGUI etiqueta = b.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (etiqueta != null)
+            {
+                etiqueta.text = textos[i]; etiqueta.fontSize = 44; etiqueta.fontStyle = FontStyles.Bold;
+                etiqueta.color = Color.white; etiqueta.alignment = TextAlignmentOptions.Center;
+                Estirar(etiqueta.rectTransform);
+            }
+        }
+
+        // Panel de controles por encima de todo.
+        Transform panel = BuscarHijo(canvas, "PanelControles");
+        if (panel != null)
+        {
+            Estirar((RectTransform)panel);
+            Image ip = panel.GetComponent<Image>();
+            if (ip != null) ip.color = new Color(0.02f, 0.05f, 0.1f, 0.95f);
+            panel.SetAsLastSibling();
+        }
+
+        GuardarEscenaActual();
+        EditorUtility.DisplayDialog("DronExpress", "Menu con estilo: fondo azul, título, subtítulo y botones Jugar / Controles / Salir.", "Vale");
+    }
+
+    // =====================================================================
+    // 7. MEJORAS DE JUGABILIDAD (batería, entregas, baliza del almacén, flecha)
+    // =====================================================================
+    [MenuItem("DronExpress/7. Mejoras de jugabilidad", false, 7)]
+    public static void MejorasJugabilidad()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        string informe = "";
+
+        // 1) Batería más generosa en el dron.
+        informe += EditarPrefab(Raiz + "/Prefabs/Dron.prefab", raiz =>
+        {
+            Bateria b = raiz.GetComponentInChildren<Bateria>(true);
+            if (b == null) return "Dron: sin Bateria";
+            SerializedObject so = new SerializedObject(b);
+            so.FindProperty("capacidadBase").floatValue = 150f;
+            so.FindProperty("consumoParado").floatValue = 0.15f;
+            so.FindProperty("consumoVolando").floatValue = 0.6f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return "Batería: 150, consumo 0.15 + 0.6";
+        });
+
+        // 2) Zonas de entrega más grandes (columna de 6 x 50 m).
+        foreach (string ruta in new[] { Raiz + "/Prefabs/Mapas/ObjetosMundos/Entregas.prefab", Raiz + "/Prefabs/Entrega.prefab" })
+        {
+            informe += EditarPrefab(ruta, raiz =>
+            {
+                int n = 0;
+                foreach (PuntoEntrega p in raiz.GetComponentsInChildren<PuntoEntrega>(true))
+                {
+                    BoxCollider c = p.GetComponent<BoxCollider>();
+                    if (c == null) continue;
+                    Vector3 s = p.transform.lossyScale;
+                    Vector3 tam = new Vector3(6f / Mathf.Max(0.01f, s.x), 50f / Mathf.Max(0.01f, s.y), 6f / Mathf.Max(0.01f, s.z));
+                    c.isTrigger = true;
+                    c.size = tam;
+                    c.center = new Vector3(0, tam.y * 0.5f - 2f / Mathf.Max(0.01f, s.y), 0);
+                    n++;
+                }
+                return $"{Path.GetFileNameWithoutExtension(ruta)}: {n} zona(s) ampliada(s)";
+            });
+        }
+
+        // 3) Baliza azul sobre el almacén para encontrarlo desde lejos.
+        informe += EditarPrefab(Raiz + "/Prefabs/Mapas/ObjetosMundos/Almacen.prefab", raiz =>
+        {
+            Transform vieja = raiz.transform.Find("Baliza");
+            if (vieja != null) Object.DestroyImmediate(vieja.gameObject);
+
+            Vector3 centro = Vector3.zero;
+            Transform suelo = raiz.transform.Find("SueloAlmacen");
+            if (suelo != null) centro = suelo.localPosition;
+
+            GameObject baliza = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            baliza.name = "Baliza";
+            Object.DestroyImmediate(baliza.GetComponent<Collider>());
+            baliza.transform.SetParent(raiz.transform, false);
+            Vector3 s = raiz.transform.lossyScale;
+            baliza.transform.localScale = new Vector3(4f / s.x, 30f / s.y, 4f / s.z);   // 4 m de ancho, 60 m de alto
+            baliza.transform.localPosition = new Vector3(centro.x, 30f / s.y, centro.z);
+            baliza.GetComponent<MeshRenderer>().sharedMaterial = MaterialTransparente(Raiz + "/Materiales/Baliza.mat", new Color(0.1f, 0.55f, 1f, 0.55f));
+            baliza.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return "Almacén: baliza azul de 60 m";
+        });
+
+        // 4) Flecha más grande y texto inferior por encima del logo de Cesium.
+        informe += EditarPrefab(PrefabInterfaz, raiz =>
+        {
+            FlechaDestino flecha = raiz.GetComponentInChildren<FlechaDestino>(true);
+            if (flecha != null)
+            {
+                Transform modelo = flecha.transform.Find("Modelo");
+                if (modelo != null) modelo.localScale = Vector3.one * 1.5f;
+                SerializedObject so = new SerializedObject(flecha);
+                so.FindProperty("alturaSobreDron").floatValue = 2.5f;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+            Transform barra = BuscarHijo(raiz.transform, "BarraInferior");
+            if (barra != null) ((RectTransform)barra).anchoredPosition = new Vector2(0, 60);
+            return "Interfaz: flecha x1.5 y texto inferior subido";
+        });
+
+        AssetDatabase.SaveAssets();
+        Debug.Log("DronExpress: " + informe.Replace("\n", " | "));
+        EditorUtility.DisplayDialog("DronExpress", "Mejoras aplicadas:\n\n" + informe, "Vale");
+    }
+
+    private static string EditarPrefab(string ruta, System.Func<GameObject, string> cambio)
+    {
+        if (!File.Exists(ruta)) return $"• No existe {ruta}\n";
+        GameObject raiz = PrefabUtility.LoadPrefabContents(ruta);
+        string r;
+        try { r = cambio(raiz); PrefabUtility.SaveAsPrefabAsset(raiz, ruta); }
+        finally { PrefabUtility.UnloadPrefabContents(raiz); }
+        return "• " + r + "\n";
+    }
+
+    private static Material MaterialTransparente(string ruta, Color color)
+    {
+        Material mat = AssetDatabase.LoadAssetAtPath<Material>(ruta);
+        if (mat == null)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) return null;
+            mat = new Material(shader);
+            AssetDatabase.CreateAsset(mat, ruta);
+        }
+        mat.SetFloat("_Surface", 1f);      // Transparent
+        mat.SetFloat("_Blend", 0f);        // Alpha
+        mat.SetFloat("_ZWrite", 0f);
+        mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+        mat.SetColor("_BaseColor", color);
+        mat.EnableKeyword("_EMISSION");
+        mat.SetColor("_EmissionColor", new Color(color.r, color.g, color.b) * 1.5f);
+        EditorUtility.SetDirty(mat);
+        return mat;
+    }
+
+    [MenuItem("DronExpress/Configurar Build Profiles", false, 20)]
     public static void ConfigurarBuildProfiles()
     {
-        EditorBuildSettings.scenes = new[]
+        var lista = new System.Collections.Generic.List<EditorBuildSettingsScene>
         {
             new EditorBuildSettingsScene(EscenaMenu, true),
             new EditorBuildSettingsScene(EscenaMain, true),
         };
-        Debug.Log("DronExpress: Build Profiles = Menu (0), Main (1).");
+        // Escenas de las rondas 2 y 3 (si ya se han montado).
+        foreach (var m in MapasPorRonda)
+        {
+            string ruta = RutaEscena(m.escenaJuego);
+            if (ruta != EscenaMain && File.Exists(ruta))
+                lista.Add(new EditorBuildSettingsScene(ruta, true));
+        }
+        EditorBuildSettings.scenes = lista.ToArray();
+        Debug.Log("DronExpress: Build Profiles = " + string.Join(", ", lista.ConvertAll(e => Path.GetFileNameWithoutExtension(e.path))));
     }
 
     // =====================================================================
@@ -157,7 +364,7 @@ public static class ConstructorDronExpress
         GameObject taller = CrearTaller(canvas, audio);
         TextMeshProUGUI textoVictoria, textoDerrota;
         GameObject victoria = CrearPantallaFinal(canvas, "PanelVictoria", "¡REPARTO COMPLETADO!", new Color(0.05f, 0.25f, 0.1f, 0.92f), paneles, audio, out textoVictoria);
-        GameObject derrota = CrearPantallaFinal(canvas, "PanelDerrota", "SIN BATERÍA", new Color(0.3f, 0.05f, 0.05f, 0.92f), paneles, audio, out textoDerrota);
+        GameObject derrota = CrearPantallaFinal(canvas, "PanelDerrota", "PARTIDA PERDIDA", new Color(0.3f, 0.05f, 0.05f, 0.92f), paneles, audio, out textoDerrota);
 
         Asignar(paneles, "panelHUD", hud);
         Asignar(paneles, "panelTaller", taller);
@@ -456,6 +663,203 @@ public static class ConstructorDronExpress
         }
         so.ApplyModifiedPropertiesWithoutUndo();
         return puestos;
+    }
+
+    // =====================================================================
+    // 5. ESCENAS DE JUEGO (una por ronda, cada una con un mapa)
+    // =====================================================================
+    private const string NombreRaizJuego = "JUEGO";
+
+    /// <summary>Ronda → mapa. La escena de prueba es la de José Nogales; la de juego se genera.</summary>
+    private static readonly (string nombre, string escenaPrueba, string escenaJuego, int entregas, float consumo, int monedas)[] MapasPorRonda =
+    {
+        ("Ronda 1 · Casco Antiguo", "Test_CascoAntiguo", "Main",        3, 1f,    20),
+        ("Ronda 2 · Campus",        "Test_Campus",       "Main_Campus", 4, 1.25f, 25),
+        ("Ronda 3 · La Cruz",       "Test_Cruz",         "Main_Cruz",   5, 1.5f,  30),
+    };
+
+    private static string RutaEscena(string nombre) => Raiz + "/Escenas/" + nombre + ".unity";
+
+    [MenuItem("DronExpress/5. Montar escenas de juego (un mapa por ronda)", false, 5)]
+    public static void MontarEscenasJuego()
+    {
+        foreach (var m in MapasPorRonda)
+            if (!File.Exists(RutaEscena(m.escenaPrueba)))
+            {
+                EditorUtility.DisplayDialog("DronExpress", "Falta la escena " + RutaEscena(m.escenaPrueba), "Vale");
+                return;
+            }
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+        ConfigurarRondas();
+
+        string resumen = "";
+        foreach (var m in MapasPorRonda)
+            resumen += MontarEscena(m.escenaPrueba, m.escenaJuego, m.nombre) + "\n";
+
+        ConfigurarBuildProfiles();
+        EditorSceneManager.OpenScene(EscenaMain, OpenSceneMode.Single);
+
+        Debug.Log("DronExpress: escenas de juego montadas. " + resumen.Replace("\n", " "));
+        EditorUtility.DisplayDialog("DronExpress", "Escenas de juego montadas:\n\n" + resumen +
+            "\nBuild Profiles: Menu, Main, Main_Campus, Main_Cruz.\nJuega desde Menu.", "Vale");
+    }
+
+    /// <summary>Pone 3 rondas en el GameManager (una por mapa) sin tocar los números ya ajustados.</summary>
+    private static void ConfigurarRondas()
+    {
+        string ruta = Raiz + "/Prefabs/GameManager.prefab";
+        GameObject raiz = PrefabUtility.LoadPrefabContents(ruta);
+        GestorPartida gestor = raiz.GetComponentInChildren<GestorPartida>(true);
+        if (gestor != null)
+        {
+            SerializedObject so = new SerializedObject(gestor);
+            SerializedProperty lista = so.FindProperty("rondas");
+            int antes = lista.arraySize;
+            lista.arraySize = MapasPorRonda.Length;
+            for (int i = 0; i < MapasPorRonda.Length; i++)
+            {
+                var m = MapasPorRonda[i];
+                SerializedProperty r = lista.GetArrayElementAtIndex(i);
+                r.FindPropertyRelative("nombre").stringValue = m.nombre;
+                r.FindPropertyRelative("escena").stringValue = m.escenaJuego;
+                if (i >= antes) // ronda nueva: valores por defecto (las que ya existían conservan lo que ajustó José Antonio)
+                {
+                    r.FindPropertyRelative("entregasObjetivo").intValue = m.entregas;
+                    r.FindPropertyRelative("multiplicadorConsumo").floatValue = m.consumo;
+                    r.FindPropertyRelative("monedasPorEntrega").intValue = m.monedas;
+                }
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(raiz, ruta);
+        }
+        else Debug.LogWarning("DronExpress: GameManager.prefab no tiene GestorPartida.");
+        PrefabUtility.UnloadPrefabContents(raiz);
+    }
+
+    /// <summary>Crea (o rehace desde cero) una escena de juego copiando el mapa de su escena de prueba.</summary>
+    private static string MontarEscena(string nombrePrueba, string nombreJuego, string titulo)
+    {
+        string rutaPrueba = RutaEscena(nombrePrueba);
+        string rutaJuego = RutaEscena(nombreJuego);
+
+        // Escena vacía nueva: así al repetirlo no se duplica nada.
+        var juego = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        var mapa = EditorSceneManager.OpenScene(rutaPrueba, OpenSceneMode.Additive);
+
+        Vector3 salidaPos = new Vector3(0, 2, 0);
+        Quaternion salidaRot = Quaternion.identity;
+        float lejania = 5000f;
+        int copiados = 0;
+
+        foreach (GameObject g in mapa.GetRootGameObjects())
+        {
+            // El dron de prueba marca dónde empieza el jugador.
+            DroneController dronPrueba = g.GetComponentInChildren<DroneController>(true);
+            if (dronPrueba != null)
+            {
+                salidaPos = dronPrueba.transform.position;
+                salidaRot = Quaternion.Euler(0, dronPrueba.transform.eulerAngles.y, 0);
+                continue;
+            }
+            Camera cam = g.GetComponent<Camera>();
+            if (cam != null) { lejania = cam.farClipPlane; continue; }
+            if (g.GetComponentInChildren<Canvas>(true) != null || g.GetComponentInChildren<EventSystem>(true) != null) continue;
+            if (g.GetComponentInChildren<GestorPartida>(true) != null) continue;
+
+            GameObject copia;
+            GameObject fuente = PrefabUtility.GetCorrespondingObjectFromSource(g);
+            bool prefabSinAnadidos = fuente != null && PrefabUtility.IsOutermostPrefabInstanceRoot(g)
+                && PrefabUtility.GetAddedGameObjects(g).Count == 0
+                && PrefabUtility.GetAddedComponents(g).Count == 0
+                && PrefabUtility.GetRemovedComponents(g).Count == 0
+                && PrefabUtility.GetRemovedGameObjects(g).Count == 0;
+            if (prefabSinAnadidos)
+            {
+                // Prefab tal cual + los cambios de la escena (posiciones, nombres...).
+                copia = (GameObject)PrefabUtility.InstantiatePrefab(fuente, juego);
+                PrefabUtility.SetPropertyModifications(copia, PrefabUtility.GetPropertyModifications(g));
+            }
+            else
+            {
+                // Tiene objetos añadidos (p. ej. puntos de entrega duplicados): copia exacta.
+                copia = Object.Instantiate(g);
+                copia.name = g.name;
+                EditorSceneManager.MoveGameObjectToScene(copia, juego);
+            }
+            copia.transform.SetPositionAndRotation(g.transform.position, g.transform.rotation);
+            copia.transform.localScale = g.transform.localScale;
+            copiados++;
+        }
+        EditorSceneManager.CloseScene(mapa, true);
+        EditorSceneManager.SetActiveScene(juego);
+
+        if (Object.FindFirstObjectByType<Light>() == null)
+        {
+            Light sol = new GameObject("Directional Light", typeof(Light)).GetComponent<Light>();
+            sol.type = LightType.Directional;
+            sol.transform.rotation = Quaternion.Euler(50, -30, 0);
+        }
+
+        GameObject salida = new GameObject("PuntoSalida", typeof(PuntoSalida));
+        salida.transform.SetPositionAndRotation(salidaPos, salidaRot);
+
+        GameObject dron = Instanciar(Raiz + "/Prefabs/Dron.prefab");
+        if (dron != null) dron.transform.SetPositionAndRotation(salidaPos, salidaRot);
+        Instanciar(Raiz + "/Prefabs/GameManager.prefab");
+        Instanciar(Raiz + "/Prefabs/Interfaz.prefab");
+        AsegurarEventSystem();
+
+        GameObject camGO = Instanciar(Raiz + "/Prefabs/Main Camera.prefab");
+        if (camGO == null)
+        {
+            camGO = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener), typeof(DroneCamera));
+            camGO.tag = "MainCamera";
+        }
+        camGO.transform.SetPositionAndRotation(salidaPos + new Vector3(0, 3, -8), salidaRot);
+        Camera camara = camGO.GetComponent<Camera>();
+        if (camara != null) camara.farClipPlane = Mathf.Max(lejania, 5000f);
+
+        // Estática en los bordes del mapa (script de José Nogales).
+        Transform barreras = null;
+        foreach (GameObject g in juego.GetRootGameObjects())
+        {
+            barreras = g.name.StartsWith("BarrerasMapa") ? g.transform : BuscarHijoQueEmpieza(g.transform, "BarrerasMapa");
+            if (barreras != null) break;
+        }
+        InterferenciaBorde interferencia = camGO.GetComponent<InterferenciaBorde>();
+        if (interferencia == null && barreras != null) interferencia = camGO.AddComponent<InterferenciaBorde>();
+        if (interferencia != null)
+        {
+            Asignar(interferencia, "raizLimites", barreras);
+            if (dron != null) Asignar(interferencia, "dron", dron.transform);
+        }
+
+        EditorSceneManager.SaveScene(juego, rutaJuego);
+        AssetDatabase.SaveAssets();
+
+        int entregas = Object.FindObjectsByType<PuntoEntrega>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        bool almacen = Object.FindFirstObjectByType<GeneradorPaquetes>(FindObjectsInactive.Include) != null;
+        return $"• {nombreJuego} ({titulo}): {entregas} entregas, almacén {(almacen ? "sí" : "NO")}, barreras {(barreras != null ? "sí" : "no")}" +
+               (entregas < 3 ? "  ⚠ faltan puntos" : "");
+    }
+
+    private static GameObject Instanciar(string ruta)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ruta);
+        if (prefab == null) { Debug.LogWarning("DronExpress: no existe " + ruta); return null; }
+        return (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+    }
+
+    private static Transform BuscarHijoQueEmpieza(Transform padre, string inicio)
+    {
+        foreach (Transform hijo in padre)
+        {
+            if (hijo.name.StartsWith(inicio)) return hijo;
+            Transform t = BuscarHijoQueEmpieza(hijo, inicio);
+            if (t != null) return t;
+        }
+        return null;
     }
 
     private static void CrearEntregaPrueba(Transform padre, string nombre, Vector3 posicion)

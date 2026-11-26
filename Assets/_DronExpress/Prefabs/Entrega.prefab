@@ -314,8 +314,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 8, y: 5, z: 8}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 6, y: 50, z: 6}
+  m_Center: {x: 0, y: 23, z: 0}
 --- !u!114 &8439402454829440264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -332,6 +332,7 @@ MonoBehaviour:
   cliente: {fileID: 4755762312374116137}
   marcador: {fileID: 3009610393467501975}
   puntoDejarPaquete: {fileID: 167462663107977785}
+  tagPaquete: Paquete
   segundosVisible: 5
   activoSinGestor: 0
 --- !u!1001 &5105254592066248437

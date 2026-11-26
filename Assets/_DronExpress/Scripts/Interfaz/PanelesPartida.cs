@@ -40,8 +40,14 @@ public class PanelesPartida : MonoBehaviour
             textoVictoria.text = $"¡Todas las entregas completadas!\nMonedas: {DatosPartida.Monedas}";
 
         if (estado == GestorPartida.Estado.Derrota && textoDerrota != null)
-            textoDerrota.text = $"Te has quedado sin batería\n{gestor.RondaActual.nombre}: " +
-                                $"{gestor.EntregasHechas}/{gestor.RondaActual.entregasObjetivo} entregas";
+        {
+            string motivo = string.IsNullOrEmpty(gestor.MotivoDerrota) ? "Te has quedado sin batería" : gestor.MotivoDerrota;
+            string texto = $"{motivo}\n{gestor.RondaActual.nombre}: " +
+                           $"{gestor.EntregasHechas}/{gestor.RondaActual.entregasObjetivo} entregas";
+            if (gestor.SegundosParaMenu >= 0f)
+                texto += $"\n\nVolviendo al menú en {Mathf.CeilToInt(gestor.SegundosParaMenu)}…";
+            textoDerrota.text = texto;
+        }
     }
 
     private static void Mostrar(GameObject panel, bool visible)
@@ -53,8 +59,13 @@ public class PanelesPartida : MonoBehaviour
     /// <summary>Botón "Reintentar": partida nueva desde la ronda 1.</summary>
     public void Reintentar()
     {
+        // Se vuelve al mapa de la ronda 1, aunque se haya perdido en otro.
+        string primera = GestorPartida.Instancia != null ? GestorPartida.Instancia.EscenaPrimeraRonda : "";
         DatosPartida.Reiniciar();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (!string.IsNullOrEmpty(primera) && Application.CanStreamedLevelBeLoaded(primera))
+            SceneManager.LoadScene(primera);
+        else
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     /// <summary>Botón "Menú principal".</summary>

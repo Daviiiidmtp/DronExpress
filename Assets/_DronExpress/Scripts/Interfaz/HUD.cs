@@ -81,13 +81,15 @@ public class HUD : MonoBehaviour
             if (gestor.Almacen == null)
                 return "Coge un paquete (E)";
             float d = Vector3.Distance(dron, gestor.Almacen.Posicion);
-            return $"Ve al almacén y coge un paquete (E) · {d:0} m";
+            if (gestor.Recargando)
+                return "Recargando batería en el almacén · coge un paquete (E)";
+            return $"Vuelve al almacén (columna azul) y coge un paquete (E) · {d:0} m";
         }
 
         if (gestor.Destino == null)
             return "";
 
         float distancia = Vector3.Distance(dron, gestor.Destino.Posicion);
-        return $"Lleva el paquete a: {gestor.Destino.NombreDestino} · {distancia:0} m";
+        return $"Lleva el paquete a la columna verde: {gestor.Destino.NombreDestino} · {distancia:0} m";
     }
 }

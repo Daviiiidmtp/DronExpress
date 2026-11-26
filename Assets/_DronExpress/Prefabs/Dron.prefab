@@ -140,9 +140,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2511872170b11234c8620c1b2300f19b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  capacidadBase: 100
-  consumoParado: 0.25
-  consumoVolando: 0.75
+  capacidadBase: 150
+  consumoParado: 0.15
+  consumoVolando: 0.6
   consumoPorChoque: 5
   velocidadChoqueFuerte: 3
 --- !u!1 &7224531552745844332

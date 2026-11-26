@@ -14,15 +14,15 @@ public class Bateria : MonoBehaviour
 {
     [Header("Capacidad")]
     [Tooltip("Batería con la mejora a nivel 0. El taller la multiplica (x1.3, x1.6).")]
-    [SerializeField] private float capacidadBase = 100f;
+    [SerializeField] private float capacidadBase = 150f;
 
     [Header("Consumo (unidades por segundo)")]
-    // Con 100 de batería: a tope (0.25 + 0.75 = 1/s) aguanta 100 s volando sin parar.
+    // Con 150 de batería: a tope (0.15 + 0.6 = 0.75/s) aguanta 200 s volando sin parar.
     [Tooltip("Lo que gasta aunque esté quieto en el aire.")]
-    [SerializeField] private float consumoParado = 0.25f;
+    [SerializeField] private float consumoParado = 0.15f;
 
     [Tooltip("Lo que gasta de más volando a la velocidad máxima.")]
-    [SerializeField] private float consumoVolando = 0.75f;
+    [SerializeField] private float consumoVolando = 0.6f;
 
     [Header("Choques")]
     [Tooltip("Batería que se pierde en cada choque fuerte.")]
@@ -86,6 +86,13 @@ public class Bateria : MonoBehaviour
     {
         Actual = Maxima;
         Agotada = false;
+    }
+
+    /// <summary>Suma batería poco a poco (la usa el GestorPartida al estar en el almacén).</summary>
+    public void Cargar(float cantidad)
+    {
+        if (Agotada) return;
+        Actual = Mathf.Min(Maxima, Actual + cantidad);
     }
 
     /// <summary>Vacía la batería de golpe (para probar la pantalla de derrota).</summary>

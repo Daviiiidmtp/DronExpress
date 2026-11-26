@@ -32,6 +32,9 @@ public static class DatosPartida
     /// <summary>Ronda actual: 0 = primera ronda, 1 = segunda...</summary>
     public static int Ronda { get; set; }
 
+    /// <summary>True cuando ya hay una partida empezada (para no perder la ronda al cambiar de escena).</summary>
+    public static bool EnCurso { get; set; }
+
     public static int Nivel(Mejora m) => niveles[(int)m];
     public static bool EsMaximo(Mejora m) => niveles[(int)m] >= NivelMaximo;
 
@@ -60,6 +63,7 @@ public static class DatosPartida
     {
         Monedas = 0;
         Ronda = 0;
+        EnCurso = false;
         for (int i = 0; i < niveles.Length; i++)
             niveles[i] = 0;
     }
