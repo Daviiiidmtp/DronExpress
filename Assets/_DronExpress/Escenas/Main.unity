@@ -184,6 +184,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2694909734918261426, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.693
+      objectReference: {fileID: 0}
+    - target: {fileID: 2694909734918261426, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.304
+      objectReference: {fileID: 0}
+    - target: {fileID: 2694909734918261426, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.491
+      objectReference: {fileID: 0}
     - target: {fileID: 6628008918500546116, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -35.563904
@@ -228,6 +240,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Entregas
       objectReference: {fileID: 0}
+    - target: {fileID: 7416503605703687445, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: marcador
+      value: 
+      objectReference: {fileID: 585992361}
+    - target: {fileID: 7416503605703687445, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: puntoDejarPaquete
+      value: 
+      objectReference: {fileID: 1338824012}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -244,6 +264,14 @@ PrefabInstance:
     - target: {fileID: 1053325166998125985, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
       propertyPath: m_Name
       value: Interfaz
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183579946502584765, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183579946502584765, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8265562647640853122, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -290,6 +318,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
+--- !u!1 &585992361 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5801339180076613608, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+  m_PrefabInstance: {fileID: 140789309}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &617871223
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -541,6 +574,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1338824012 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3475260171456016798, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+  m_PrefabInstance: {fileID: 140789309}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1532753830
 GameObject:
   m_ObjectHideFlags: 0
@@ -721,6 +759,22 @@ PrefabInstance:
       propertyPath: _localToGlobeFixedMatrix.c2.z
       value: 7.794826975095736
       objectReference: {fileID: 0}
+    - target: {fileID: 8595959509197925910, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: radioDron
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8595959509197925910, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: prefabsPaquete.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8595959509197925910, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: 'prefabsPaquete.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2055486030224332457, guid: 83df7b9330e679640b7263096bac0c5b, type: 3}
+    - target: {fileID: 8595959509197925910, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: 'prefabsPaquete.Array.data[3]'
+      value: 
+      objectReference: {fileID: 6371948568383133549, guid: b6ec105c64f33d847811d784e2964069, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
