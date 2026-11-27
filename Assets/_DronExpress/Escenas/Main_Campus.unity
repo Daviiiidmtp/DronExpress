@@ -184,6 +184,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 167462663107977785, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.038
+      objectReference: {fileID: 0}
+    - target: {fileID: 167462663107977785, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -39.498
+      objectReference: {fileID: 0}
+    - target: {fileID: 167462663107977785, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.676
+      objectReference: {fileID: 0}
     - target: {fileID: 2501684869296114150, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
       propertyPath: m_Name
       value: Entrega
@@ -241,7 +253,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 144781556587166208, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
@@ -256,6 +269,14 @@ PrefabInstance:
     - target: {fileID: 1053325166998125985, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
       propertyPath: m_Name
       value: Interfaz
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183579946502584765, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183579946502584765, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8265562647640853122, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -396,6 +417,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 167462663107977785, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 167462663107977785, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -39.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 167462663107977785, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.31
+      objectReference: {fileID: 0}
     - target: {fileID: 2501684869296114150, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
       propertyPath: m_Name
       value: Entrega2
@@ -453,7 +486,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 144781556587166208, guid: 141750cfc5d900047aa630158bdecf19, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 141750cfc5d900047aa630158bdecf19, type: 3}

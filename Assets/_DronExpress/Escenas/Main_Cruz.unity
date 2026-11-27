@@ -668,10 +668,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bc44fd411b4e5d4e9cb5e67cd1547e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 0}
+  animator: {fileID: 387771222}
   triggerCelebrar: Celebrar
   segundosMirando: 3
   velocidadGiro: 5
+--- !u!95 &387771222 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 57cf009e87de30d419bccfa938406d3a, type: 3}
+  m_PrefabInstance: {fileID: 387771218}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &563841435
 GameObject:
   m_ObjectHideFlags: 0
@@ -816,7 +821,7 @@ Transform:
   m_GameObject: {fileID: 955267986}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 939.25, y: 11.65, z: 84.73999}
+  m_LocalPosition: {x: 939.25, y: 10, z: 84.73999}
   m_LocalScale: {x: 2.4849, y: 2.4849, z: 2.4849}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -842,8 +847,8 @@ MonoBehaviour:
   alturaZona: 60
   margenAbajo: 5
   cliente: {fileID: 387771221}
-  marcador: {fileID: 0}
-  puntoDejarPaquete: {fileID: 0}
+  marcador: {fileID: 308104343}
+  puntoDejarPaquete: {fileID: 1144061456}
   tagPaquete: Paquete
   segundosVisible: 5
   activoSinGestor: 1
@@ -1375,7 +1380,7 @@ Transform:
   m_GameObject: {fileID: 1144061455}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.11268011, y: -0.23743418, z: 0.09255735}
+  m_LocalPosition: {x: -1.87, y: 0.072, z: 0.09255735}
   m_LocalScale: {x: 0.4024307, y: 0.4024307, z: 0.4024307}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1510,6 +1515,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 957431364783978395, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 3475260171456016798, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 3475260171456016798, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.267
+      objectReference: {fileID: 0}
     - target: {fileID: 6628008918500546116, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1062.6
@@ -1554,6 +1571,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Entregas
       objectReference: {fileID: 0}
+    - target: {fileID: 7416503605703687445, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: marcador
+      value: 
+      objectReference: {fileID: 1197378956}
+    - target: {fileID: 7416503605703687445, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: puntoDejarPaquete
+      value: 
+      objectReference: {fileID: 1197378955}
+    - target: {fileID: 7670448983611198801, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 1197378957}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -1565,6 +1594,21 @@ PrefabInstance:
 --- !u!4 &1197378954 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6628008918500546116, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+  m_PrefabInstance: {fileID: 1197378953}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1197378955 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3475260171456016798, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+  m_PrefabInstance: {fileID: 1197378953}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1197378956 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5801339180076613608, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
+  m_PrefabInstance: {fileID: 1197378953}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1197378957 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8324361803357638856, guid: 168ff0cac3ddcc8469f5d3ed51c7e5c4, type: 3}
   m_PrefabInstance: {fileID: 1197378953}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1246216408
@@ -1890,6 +1934,14 @@ PrefabInstance:
     - target: {fileID: 1053325166998125985, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
       propertyPath: m_Name
       value: Interfaz
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183579946502584765, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6183579946502584765, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8265562647640853122, guid: bd1bc59efb9fcfb40aa5ab6c846e6cc4, type: 3}
       propertyPath: m_LocalPosition.x

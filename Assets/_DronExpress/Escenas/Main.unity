@@ -649,7 +649,7 @@ Transform:
   m_GameObject: {fileID: 855049312}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.11268011, y: -0.23743418, z: 0.09255735}
+  m_LocalPosition: {x: -1.339, y: -0.23743418, z: 1.36}
   m_LocalScale: {x: 0.4024307, y: 0.4024307, z: 0.4024307}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -752,8 +752,8 @@ MonoBehaviour:
   alturaZona: 60
   margenAbajo: 5
   cliente: {fileID: 1633689194}
-  marcador: {fileID: 0}
-  puntoDejarPaquete: {fileID: 0}
+  marcador: {fileID: 311102658}
+  puntoDejarPaquete: {fileID: 855049313}
   tagPaquete: Paquete
   segundosVisible: 5
   activoSinGestor: 1
@@ -885,15 +885,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 57cf009e87de30d419bccfa938406d3a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.002972053
+      value: 1.379
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 57cf009e87de30d419bccfa938406d3a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.429
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 57cf009e87de30d419bccfa938406d3a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.0024685233
+      value: -0.743
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 57cf009e87de30d419bccfa938406d3a, type: 3}
       propertyPath: m_LocalRotation.w
