@@ -80,8 +80,15 @@ public class GeneradorPaquetes : MonoBehaviour
         Collider[] cercanos = Physics.OverlapSphere(posicion, radioComprobacion, ~0, QueryTriggerInteraction.Ignore);
         foreach (Collider c in cercanos)
         {
-            // Un paquete suelto tiene su propio Rigidbody con el tag (los que cuelgan del dron no).
             Rigidbody rb = c.attachedRigidbody;
+
+            // Si el dron está aquí con paquetes colgando del gancho, esperar a que se vaya.
+            // (Sin paquetes, el dron no cuenta y se repone normal.)
+            GanchoDron gancho = rb != null ? rb.GetComponent<GanchoDron>() : null;
+            if (gancho != null && gancho.Paquetes.Count > 0)
+                return true;
+
+            // Un paquete suelto tiene su propio Rigidbody con el tag.
             if (rb != null && rb.CompareTag(tagPaquete))
                 return true;
         }

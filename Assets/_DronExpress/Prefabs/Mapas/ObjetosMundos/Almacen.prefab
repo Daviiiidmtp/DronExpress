@@ -85,9 +85,8 @@ MonoBehaviour:
   puntosAparicion:
   - {fileID: 183278024514096836}
   - {fileID: 7243935853787347325}
-  radioComprobacion: 2
+  radioComprobacion: 10
   intervaloRevision: 1
-  radioDron: 3
   tagPaquete: Paquete
 --- !u!1 &6111282099176192492
 GameObject:
