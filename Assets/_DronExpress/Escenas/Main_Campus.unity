@@ -796,6 +796,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5239125276395635229, guid: a027fa036099062408bd401a51e29ee5, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7927154036498236002, guid: a027fa036099062408bd401a51e29ee5, type: 3}
       propertyPath: m_Name
       value: CampusCaceres

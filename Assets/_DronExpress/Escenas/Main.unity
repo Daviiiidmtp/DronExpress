@@ -1065,6 +1065,10 @@ PrefabInstance:
       propertyPath: _localToGlobeFixedMatrix.c2.z
       value: 7.794826975069114
       objectReference: {fileID: 0}
+    - target: {fileID: 7341549431956115116, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8595959509197925910, guid: 5723cab6bc4d5bb40b7543ffaaf2dcfc, type: 3}
       propertyPath: radioDron
       value: 8
