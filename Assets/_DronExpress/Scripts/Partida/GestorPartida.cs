@@ -127,6 +127,9 @@ public class GestorPartida : MonoBehaviour
     private void Awake()
     {
         Instancia = this;
+        // Menú de pausa con el botón "Rendirse" (Esc durante la partida).
+        if (GetComponent<MenuPausa>() == null)
+            gameObject.AddComponent<MenuPausa>();
         DetectarRonda();
         BuscarReferencias();
     }

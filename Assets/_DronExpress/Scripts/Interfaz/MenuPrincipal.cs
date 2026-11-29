@@ -28,6 +28,9 @@ public class MenuPrincipal : MonoBehaviour
     {
         // En el menú el ratón tiene que verse.
         Cursor.lockState = CursorLockMode.None;
+        // Por si venimos de rendirnos con el juego en pausa.
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
         Cursor.visible = true;
 
         if (panelControles != null)
