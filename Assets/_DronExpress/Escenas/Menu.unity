@@ -2206,7 +2206,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<b>CONTROLES</b>\n\nW / S  \xB7  avanzar / retroceder\nA / D  \xB7  girar\nEspacio
     / Shift  \xB7  subir / bajar\nE  \xB7  coger paquete     Q  \xB7  soltarlo\nRat\xF3n 
-    \xB7  mirar alrededor     Rueda  \xB7  zoom\nEscape  \xB7  liberar el rat\xF3n\n\nCoge
+    \xB7  mirar alrededor     Rueda  \xB7  zoom\nEscape  \xB7  men\xFA de pausa\n\nCoge
     paquetes en el almac\xE9n y ll\xE9valos a la columna verde\nantes de que se acabe
     la bater\xEDa."
   m_isRightToLeft: 0
